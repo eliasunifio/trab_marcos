@@ -1,0 +1,33 @@
+{
+"name": "Grana+ Devcontainer",
+"build": {
+"dockerfile": "Dockerfile",
+"context": ".."
+},
+"dockerComposeFile": "docker-compose.yml",
+"service": "app",
+"workspaceFolder": "/workspace",
+"shutdownAction": "stopCompose",
+"remoteUser": "vscode",
+"features": {
+"ghcr.io/devcontainers/features/node:1": {
+"version": "18"
+}
+},
+"postCreateCommand": "bash .devcontainer/post-create.sh",
+"forwardPorts": [3000, 5432],
+"mounts": [
+"source=${localWorkspaceFolder},target=/workspace,type=bind,consistency=cached"
+],
+"extensions": [
+"esbenp.prettier-vscode",
+"dbaeumer.vscode-eslint",
+"eg2.vscode-npm-script",
+"ms-azuretools.vscode-docker",
+"prisma.prisma"
+],
+"settings": {
+"terminal.integrated.shell.linux": "/bin/bash",
+"editor.formatOnSave": true
+}
+}
